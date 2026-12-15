@@ -12,9 +12,9 @@ class $modify(PlayerObject) {
     double randomizeOptionChance = Mod::get()->getSettingValue<double>("randomize-jumpscare-chance");
 
     // if randomize is turned on then there is certain percent chance of the jumpscare
-    float randPercent = (static_cast<float>(rand()) / static_cast<float>(RAND_MAX)) * 100;
+    float randPercent = (static_cast<float>(rand()) / (static_cast<float>(RAND_MAX) + 1.0f)) * 100.0f;
 
-    if (randomizeOption && (randPercent > randomizeOptionChance))
+    if (randomizeOption && (randPercent >= randomizeOptionChance))
       return;
 
     FMODAudioEngine::sharedEngine()->playEffect("vine-boom.mp3"_spr);
